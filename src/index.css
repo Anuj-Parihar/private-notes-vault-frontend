@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Global tweaks */
+:root {
+  --bg: #0b0f13;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(
+      circle at 10% 10%,
+      rgba(255, 255, 255, 0.01),
+      transparent
+    ),
+    linear-gradient(180deg, #071018 0%, #0b0f13 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #e6eef6;
+}
+
+/* Note preview fade */
+.note-preview {
+  position: relative;
+  max-height: 4.5rem;
+  overflow: hidden;
+}
+.note-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 15, 19, 0),
+    rgba(11, 15, 19, 1) 70%
+  );
+  pointer-events: none;
+}
+
+/* Keyboard key visual */
+kbd {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85em;
+}
+/* Modal tweaks */
+.modal-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Focus-mode overlay tweaks */
+.focus-overlay {
+  background: rgba(2, 6, 23, 0.75);
+}
+
+/* Small-screen tweaks for toast spacing */
+@media (max-width: 640px) {
+  .toast-mobile-center {
+    left: 1rem;
+    right: 1rem;
+  }
+}
